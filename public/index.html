@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Social Chat</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <section id="login" class="screen hidden">
+    <div class="card center">
+      <h1>Social Chat</h1>
+      <p>Gmail hisobingiz bilan kiring</p>
+      <div id="gbtn"></div>
+    </div>
+  </section>
+
+  <section id="profile" class="screen hidden">
+    <form id="profileForm" class="card">
+      <h2>Profil</h2>
+      <label class="avatar-pick">
+        <div id="avatarPreview" class="avatar big"></div>
+        <input type="file" id="avatarInput" accept="image/*" hidden>
+        <span class="link">Rasm tanlash</span>
+      </label>
+      <input id="nameInput" placeholder="Ismingiz" maxlength="40" required>
+      <input id="nicknameInput" placeholder="Tahallus (ixtiyoriy)" maxlength="30">
+      <textarea id="bioInput" placeholder="O'zingiz haqida qisqacha" maxlength="200"></textarea>
+      <button type="submit" class="primary">Saqlash</button>
+      <button type="button" id="profileCancel" class="ghost">Bekor qilish</button>
+    </form>
+  </section>
+
+  <section id="chat" class="screen hidden">
+    <header class="topbar">
+      <div class="title">Umumiy chat</div>
+      <div class="actions">
+        <button id="profileBtn" class="ghost">Profil</button>
+        <button id="logoutBtn" class="ghost">Chiqish</button>
+      </div>
+    </header>
+    <main id="messages"></main>
+    <form id="sendForm" class="composer">
+      <input id="msgInput" placeholder="Xabar yozing..." autocomplete="off" maxlength="2000">
+      <button type="submit" class="send">&#10148;</button>
+    </form>
+  </section>
+
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
