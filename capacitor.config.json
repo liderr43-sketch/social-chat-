@@ -1,0 +1,9 @@
+{
+  "appId": "com.example.socialchat",
+  "appName": "Social Chat",
+  "webDir": "public",
+  "server": {
+    "url": "https://SIZNING-RAILWAY-MANZILINGIZ.up.railway.app",
+    "cleartext": false
+  }
+}
