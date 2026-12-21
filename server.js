@@ -15,7 +15,9 @@ if (!GOOGLE_CLIENT_ID) console.warn("GOOGLE_CLIENT_ID o'rnatilmagan!");
 
 const pool = new Pool({
   connectionString: process.env.DATABASE_URL,
-  ssl: { rejectUnauthorized: false },
+  ssl: process.env.DATABASE_URL && process.env.DATABASE_URL.includes('railway.internal')
+    ? false
+    : { rejectUnauthorized: false },
 });
 
 const oauth = new OAuth2Client(GOOGLE_CLIENT_ID);
