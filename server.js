@@ -1,4 +1,3 @@
-
 const express = require('express');
 const http = require('http');
 const path = require('path');
@@ -15,9 +14,7 @@ if (!GOOGLE_CLIENT_ID) console.warn("GOOGLE_CLIENT_ID o'rnatilmagan!");
 
 const pool = new Pool({
   connectionString: process.env.DATABASE_URL,
-  ssl: process.env.DATABASE_URL && process.env.DATABASE_URL.includes('railway.internal')
-    ? false
-    : { rejectUnauthorized: false },
+  ssl: { rejectUnauthorized: false },
 });
 
 const oauth = new OAuth2Client(GOOGLE_CLIENT_ID);
