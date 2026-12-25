@@ -10,11 +10,11 @@ const PORT = process.env.PORT || 3000;
 const GOOGLE_CLIENT_ID = process.env.GOOGLE_CLIENT_ID || '';
 const JWT_SECRET = process.env.JWT_SECRET || 'change-me-please';
 
-if (!GOOGLE_CLIENT_ID) console.warn("GOOGLE_CLIENT_ID o'rnatilmagan!");
-
 const pool = new Pool({
   connectionString: process.env.DATABASE_URL,
-  ssl: { rejectUnauthorized: false },
+  ssl: process.env.DATABASE_URL && process.env.DATABASE_URL.includes('railway.internal')
+    ? false
+    : { rejectUnauthorized: false },
 });
 
 const oauth = new OAuth2Client(GOOGLE_CLIENT_ID);
